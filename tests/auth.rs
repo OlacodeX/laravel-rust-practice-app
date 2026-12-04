@@ -26,7 +26,9 @@ async fn the_dashboard_greets_the_user(app: Application) -> laravel::Result<()> 
         .acting_as(&user)
         .await
         .assert_ok()
-        .assert_see(&format!("Hello, {}", user.name));
+        .assert_inertia()
+        .component("Dashboard")
+        .equals("name", &user.name);
 
     Ok(())
 }
