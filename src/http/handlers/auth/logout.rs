@@ -9,5 +9,5 @@ pub async fn logout(auth: Auth<User>, inertia: Inertia) -> laravel::Result<Redir
 
     inertia.clear_history();
 
-    Ok(Redirect::to("/"))
+    Ok(Redirect::to("/login"))
 }
