@@ -29,14 +29,18 @@ pub async fn show_login() -> Page {
     inertia::render("auth/Login", props! {})
 }
 
-// login function 
+// login function
 pub async fn login(auth: Auth<User>, login: ValidRequest<Login>) -> laravel::Result<Redirect> {
     let limit = Limit::per_minute(5);
     let key = format!("login:{}|{}", login.email.to_lowercase(), login.request().ip());
 
     rate_limit::check(&key, limit).await??;
 
-    if let Err(error) = auth.attempt(&login.email, &login.password).remember(login.remember).await {
+    if let Err(error) = auth
+        .attempt(&login.email, &login.password)
+        .remember(login.remember)
+        .await
+    {
         rate_limit::hit(&key, limit).await?;
         return Err(error);
     }

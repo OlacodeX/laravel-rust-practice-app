@@ -11,14 +11,9 @@ async fn users_can_log_in(app: Application) -> laravel::Result<()> {
         .form([("email", user.email.as_str()), ("password", "password")])
         .await;
 
-    response
-        .assert_redirect_to("/dashboard")
-        .assert_authenticated_as(&user);
+    response.assert_redirect_to("/dashboard").assert_authenticated_as(&user);
 
-    app.get("/dashboard")
-        .with_cookies_from(&response)
-        .await
-        .assert_ok();
+    app.get("/dashboard").with_cookies_from(&response).await.assert_ok();
 
     Ok(())
 }

@@ -18,6 +18,6 @@ pub async fn database() -> laravel::Result<()> {
         email: "admin@example.com",
     })
     .await?;
-    
+
     Ok(())
 }
