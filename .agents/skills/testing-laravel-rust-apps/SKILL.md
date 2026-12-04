@@ -77,7 +77,7 @@ async fn users_can_create_a_post(app: Application) -> laravel::Result<()> {
 
 - Always keep `refresh_database()` enabled in `src/testing.rs`. Every test runs in a rolled-back transaction on an isolated database copy, so never write manual table-cleanup code or create tables inside tests (define schema changes in migrations).
 - Never hardcode auto-increment IDs like `1` in assertions—transaction rollbacks do not reset database sequences, so always reference the created model's actual `id`.
-- Create per-test records inline using model factories and named states (e.g., `User::factory().unverified().create().await?`, `Post::factory().for_(Post::user, &user).count(3).create().await?`) so each test clearly shows the data it depends on. Keep each model's factory in the same file as the model.
+- Create per-test records inline using model factories and named states (e.g., `User::factory().unverified().create().await?`, `Post::factory().for_(Post::user, &user).count(3).create().await?`) so each test clearly shows the data it depends on. Keep each model's factory in the same file as the model. Follow the factory forms in `factories.md`: `create!(User::factory() { .. })` for column overrides, and `User::factory().unverified().create().name("Abigail")` when a state is involved. Use one of those forms for every similar call in the test.
 - Use `app.seed(seeders::posts).await` only when a test needs a larger fixture graph, and use `seed_once(crate::seeders::roles)` in `src/testing.rs` when almost every test needs shared baseline reference data.
 
 ## 3. Faking Subsystems

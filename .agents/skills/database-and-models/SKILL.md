@@ -43,6 +43,32 @@ pub struct Post {
 }
 ```
 
+## Factories
+
+`factories.md` is the source for how a factory creates rows. Use the form that page assigns to the situation, and use one form for every similar call in the same seeder or test.
+
+- Column overrides, no factory state: pass the factory to `create!`.
+
+```rust
+create!(User::factory() {
+    name: "Taylor",
+    email: "taylor@laravel.com",
+})
+.await?;
+```
+
+- A factory state, including a state plus column overrides: call the state, then `create()`, then the column setters. Call a custom state before `count`.
+
+```rust
+User::factory()
+    .unverified()
+    .create()
+    .name("Abigail")
+    .await?;
+```
+
+When one row in a group needs a state, write every row in that group with the state form. `create!(User::factory().admin() { .. })` is not a documented form.
+
 ## Migrations & Schema
 
 - Generate migrations with `laravel make:migration create_posts_table` (or `cargo run -- make:migration ...`). Migrations are Rust files in `database/migrations/` that compile into the binary via `build.rs`.

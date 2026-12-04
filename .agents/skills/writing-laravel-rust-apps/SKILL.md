@@ -9,6 +9,8 @@ description: Builds and refactors Laravel for Rust application code using the in
 
 The `laravel-rust` crate bundles the complete Markdown documentation for the exact version this application depends on. Always check the relevant guide before using or changing a framework API—never guess from Laravel PHP or other Rust frameworks.
 
+Match the spelling in that guide. If it shows more than one way to do a job, use the way it assigns to the situation in front of you, and use that same way for every similar call in the example. Do not invent a third spelling from the macro implementation, and do not mix the documented forms in one snippet. Read the guide again when you are about to write the call; do not reuse an earlier example from memory.
+
 Locate the docs directory for this project:
 
 ```sh

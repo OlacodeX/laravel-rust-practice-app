@@ -1,13 +1,25 @@
 use laravel::auth::{Authenticatable, RememberToken};
 use laravel::hash::PasswordHash;
 use laravel::model::{Faker, IntoCreate, create, factory, model};
+use laravel::prelude::*;
 use laravel::time::Timestamp;
+use serde::{Deserialize, Serialize};
+
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize, Enum)]
+#[serde(rename_all = "snake_case")]
+pub enum Role {
+    Customer,
+    Admin,
+}
 
 #[model]
 #[derive(Authenticatable)]
 pub struct User {
     pub id: u64,
     pub name: String,
+    #[default]
+    pub role: Role,
     pub email: String,
     pub email_verified_at: Option<Timestamp>,
     #[serde(skip)]
@@ -26,9 +38,15 @@ impl UserFactory {
         create!(User {
             name: fake.name(),
             email: fake.unique().email(),
+            role: Role::Customer,
             email_verified_at: laravel::now(),
             password: "password",
         })
+    }
+
+    
+    pub fn admin(self) -> Self {
+     self.state(|user, _| user.role(Role::Admin))
     }
 
     pub fn unverified(self) -> Self {
