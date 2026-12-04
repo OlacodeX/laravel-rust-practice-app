@@ -10,7 +10,6 @@ use crate::models::User;
 
 #[laravel::input]
 #[validate(anyone)]
-
 // validation
 pub struct Login {
     #[transform(lowercase)]
