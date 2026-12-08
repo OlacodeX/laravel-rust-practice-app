@@ -11,7 +11,7 @@ Consult the installed framework docs (locate via `.agents/skills/writing-laravel
 
 - Annotate model structs with `#[model]`. The macro automatically derives `Clone`, `Debug`, and `Serialize`—do not derive them again yourself.
 - Mark columns that have database defaults with `#[default]` so `create!` lets you omit them and returns the database-assigned values. Wrap nullable columns in `Option<T>`.
-- Keep each model, its model-specific enums, its authorization policy, and its factory together in the same `src/models/<model>.rs` file—ordered top-down as model, then policy, then factory—and re-export them from `src/models/mod.rs`.
+- Keep each model, its model-specific enums, and its factory together in the same `src/models/<model>.rs` file—model, then factory—and re-export them from `src/models/mod.rs`. Authorization policies live in `src/policies/`, not in the model file.
 - Filter and order with typed model columns (`Post::votes.gt(100) & Post::published_at.is_not_null()`, `Post::published_at.desc()`) so column names and types are checked at compile time.
 - Write records with `create!` and `update!`, using `#[laravel::input(fills = Post)]` fill structs for request data so untrusted fields can never be mass-assigned.
 - Relationships (`#[belongs_to]`, `#[has_many]`, `#[has_one]`, `#[belongs_to_many]`) are never lazy-loaded in Laravel for Rust. Eager load what you need with `.with(...)` (e.g., `.with((Post::user, Post::comments))`), or query them explicitly via `post.comments()`.

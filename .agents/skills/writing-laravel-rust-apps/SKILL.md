@@ -44,7 +44,7 @@ Write idiomatic Rust guided by Laravel's emphasis on clarity and developer ergon
 - Use single blank lines like paragraphs to separate logical phases (setup, guards, main work, final return), keeping tightly related lines together and avoiding blank lines immediately inside blocks.
 - Use comments sparingly—almost never. Let clear names and small functions explain the code; never write comments that narrate what a block does. When a rare `//` implementation comment is genuinely warranted for a non-obvious *why* (such as an external API quirk or subtle invariant), prefer a concise single line ending with `...`.
 - Be disciplined about creating new folders and files—split a module when it holds distinct responsibilities, not when it crosses a line count, and remember Rust doesn't require one type per file:
-  - Keep a model, its model-specific enums, its authorization policy, and its factory together in the same model file (e.g., `src/models/post.rs`), ordered top-down as model, then policy, then factory.
+  - Keep a model, its model-specific enums, and its factory together in the same model file (e.g., `src/models/post.rs`), ordered top-down as model, then factory. Put each authorization policy in `src/policies/`, as `structure.md` and `authorization.md` do.
   - Group related events by domain in a single file; if an app only has a handful of events or listeners, keeping them in one `events` or `listeners` file is completely fine. Split into domain files only when a file actually grows large.
   - Stick to the skeleton's directory structure and organize neatly by domain; don't create unsolicited documentation files.
 
@@ -56,7 +56,8 @@ Write idiomatic Rust guided by Laravel's emphasis on clarity and developer ergon
 | Resource handlers | `src/http/handlers/` |
 | Reusable HTTP middleware | `src/http/middleware/` |
 | Custom validation rules | Inline in the handler file if used once; `src/rules.rs` or `src/rules/` if reused |
-| Models, factories & policies | `src/models/` (keep each model's factory, enums, and policy in the model's file) |
+| Models & factories | `src/models/` (keep each model's factory and enums in the model's file) |
+| Authorization policies | `src/policies/` (`pub mod policies` in `src/lib.rs`, re-export each policy from `src/policies/mod.rs`) |
 | Reusable domain actions | `src/actions/` (group by domain as it grows, e.g., `src/actions/billing/`) |
 | Queued jobs & job middleware | `src/jobs/` |
 | Workflows | `src/workflows/` |

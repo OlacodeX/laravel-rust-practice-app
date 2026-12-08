@@ -1,8 +1,10 @@
 use laravel::auth::{Authenticate, RedirectIfAuthenticated};
 use laravel::http::middleware::PreventRequestForgery;
 use laravel::prelude::*;
+use laravel::routing::resource;
 
 use crate::http::handlers::{auth, welcome};
+use crate::http::handlers::admin::services;
 
 pub fn routes(route: &mut Router) {
     route.get("/", welcome::show);
@@ -19,6 +21,13 @@ pub fn routes(route: &mut Router) {
         route.post("/logout", auth::logout::logout);
     });
 
+    
+    route
+        .prefix("/admin")
+        .middleware(Authenticate)
+        .group(|route| {
+            resource!(services);
+        });
     route
         .fallback(async || laravel::abort(404))
         .without_middleware::<PreventRequestForgery>();

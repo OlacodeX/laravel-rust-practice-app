@@ -19,13 +19,21 @@ Consult the installed framework docs (locate via `.agents/skills/writing-laravel
 ## Authorization & Policies
 
 - Authentication is not authorization, and validation is not authorization—always check permissions explicitly on protected actions. Prefer `404` over `403` when cross-tenant isolation should not reveal whether a record exists.
-- Define policies by applying `#[policy]` to an `impl PostPolicy` block on a unit struct, kept right beside the model in `src/models/post.rs` (ordered top-down as model, then policy, then factory, and re-exported from `src/models/mod.rs`).
+- Define policies by applying `#[policy]` to an `impl` block on a unit struct in `src/policies/`, the directory `structure.md` assigns to authorization policies. `authorization.md` places the example in `src/policies/post.rs`, declares `pub mod policies` in `src/lib.rs`, and re-exports the policy from `src/policies/mod.rs`. Handlers import that re-export (`crate::policies::PostPolicy`). Abilities that do not belong to a model, such as viewing an admin screen, get their own policy (`AdminPolicy`). Admin roles stay a column on `User` and are checked in a policy.
 - Every function inside a `#[policy]` block is treated as an ability—put private helper functions in a separate `impl PostPolicy` block without `#[policy]`.
 - Return `bool` for standard checks or `Access` (`Access::allow()` / `Access::deny("...")`) when you need a custom denial message.
 - Check abilities with `user.authorize(PostPolicy::update, &post).await?` (passing the policy method directly so names and types are verified at compile time), or authorize directly on a `#[laravel::input]` struct via `ValidatesRequest::authorize`.
 
 ```rust
-// src/models/post.rs (alongside Post and PostFactory)
+// src/lib.rs
+pub mod policies;
+
+// src/policies/mod.rs
+mod post;
+
+pub use post::PostPolicy;
+
+// src/policies/post.rs
 use laravel::auth::policy;
 
 use crate::models::{Post, User};
